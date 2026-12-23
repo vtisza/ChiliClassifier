@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://tisza.dev/ChiliClassifier/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tisza.dev/ChiliClassifier/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://tisza.dev/ChiliClassifier/?lang=hu" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://tisza.dev/ChiliClassifier/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tisza.dev/ChiliClassifier/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://tisza.dev/ChiliClassifier/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://tisza.dev/ChiliClassifier/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tisza.dev/ChiliClassifier/" />
+  </url>
+</urlset>
