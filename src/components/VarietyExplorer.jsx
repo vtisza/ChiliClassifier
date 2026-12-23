@@ -15,8 +15,10 @@ import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 import classes from './classes';
 import { getBreed, getBreedImg } from './utils';
+import { useI18n } from '../i18n';
 
 export default function VarietyExplorer({ onSelectSample }) {
+    const { t } = useI18n();
     const [query, setQuery] = useState('');
     const [previewVariety, setPreviewVariety] = useState(null);
 
@@ -49,7 +51,7 @@ export default function VarietyExplorer({ onSelectSample }) {
             >
                 <TextField
                     size="small"
-                    placeholder={`Search ${varieties.length} chili varieties...`}
+                    placeholder={t('explorer.searchPlaceholder', { count: varieties.length })}
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                     slotProps={{
@@ -63,7 +65,7 @@ export default function VarietyExplorer({ onSelectSample }) {
                                 <InputAdornment position="end">
                                     <IconButton
                                         size="small"
-                                        aria-label="Clear search"
+                                        aria-label={t('explorer.clearSearch')}
                                         onClick={() => setQuery('')}
                                     >
                                         <CloseIcon fontSize="small" />
@@ -80,13 +82,13 @@ export default function VarietyExplorer({ onSelectSample }) {
                     }}
                 />
                 <Typography variant="caption" color="text.secondary" fontWeight={600}>
-                    Showing {filtered.length} of {varieties.length}
+                    {t('explorer.showing', { shown: filtered.length, total: varieties.length })}
                 </Typography>
             </Box>
 
             {filtered.length === 0 ? (
                 <Typography variant="body2" color="text.secondary" sx={{ py: 3, textAlign: 'center' }}>
-                    No chili varieties match &ldquo;{query}&rdquo;.
+                    {t('explorer.noMatch', { query })}
                 </Typography>
             ) : (
                 <Box
@@ -175,7 +177,7 @@ export default function VarietyExplorer({ onSelectSample }) {
                             <Typography variant="h6" component="span">
                                 {previewVariety.name}
                             </Typography>
-                            <IconButton aria-label="Close preview" onClick={() => setPreviewVariety(null)}>
+                            <IconButton aria-label={t('common.closePreview')} onClick={() => setPreviewVariety(null)}>
                                 <CloseIcon />
                             </IconButton>
                         </DialogTitle>
@@ -205,7 +207,7 @@ export default function VarietyExplorer({ onSelectSample }) {
                                         window.scrollTo({ top: 0, behavior: 'smooth' });
                                     }}
                                 >
-                                    Try classifying this photo
+                                    {t('explorer.tryPhoto')}
                                 </Button>
                             </DialogActions>
                         )}

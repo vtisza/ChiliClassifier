@@ -15,8 +15,13 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
 import CollectionsOutlinedIcon from '@mui/icons-material/CollectionsOutlined';
+import TranslateIcon from '@mui/icons-material/Translate';
+import FormControl from '@mui/material/FormControl';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import breeds from './classes';
 import { getBreed } from './utils';
+import { LANGUAGES, useI18n } from '../i18n';
 
 const headingSx = {
     fontSize: theme => theme.typography.pxToRem(15),
@@ -45,6 +50,7 @@ function ChiliEmblem() {
 }
 
 function App() {
+    const { language, setLanguage, t } = useI18n();
     const [externalSample, setExternalSample] = useState(null);
     const consumeExternalSample = useCallback(() => setExternalSample(null), []);
 
@@ -66,24 +72,73 @@ function App() {
                         <ChiliEmblem />
                         <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                             <Typography variant="h6" noWrap sx={{ lineHeight: 1.15 }}>
-                                Chili Pepper Classifier
+                                {t('app.title')}
                             </Typography>
                             <Typography
                                 variant="caption"
                                 color="text.secondary"
                                 sx={{ display: { xs: 'none', sm: 'block' } }}
                             >
-                                Visual identification for {breeds.length} pepper cultivars
+                                {t('app.subtitle', { count: breeds.length })}
                             </Typography>
                         </Box>
                         <Chip
                             icon={<LockOutlinedIcon sx={{ fontSize: 15 }} />}
-                            label="100% On-Device"
+                            label={t('app.badgeOnDevice')}
                             size="small"
                             color="secondary"
                             variant="outlined"
                             sx={{ display: { xs: 'none', sm: 'inline-flex' } }}
                         />
+                        <FormControl size="small" sx={{ flexShrink: 0 }}>
+                            <Select
+                                value={language}
+                                onChange={e => setLanguage(e.target.value)}
+                                inputProps={{ 'aria-label': t('app.languageLabel') }}
+                                startAdornment={
+                                    <TranslateIcon
+                                        sx={{
+                                            fontSize: 16,
+                                            color: 'text.secondary',
+                                            mr: 0.75,
+                                            flexShrink: 0,
+                                        }}
+                                    />
+                                }
+                                renderValue={selected => {
+                                    const entry = LANGUAGES.find(l => l.code === selected);
+                                    return (
+                                        <>
+                                            <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
+                                                {entry?.shortLabel ?? selected}
+                                            </Box>
+                                            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                                                {entry?.label ?? selected}
+                                            </Box>
+                                        </>
+                                    );
+                                }}
+                                sx={{
+                                    borderRadius: 2,
+                                    bgcolor: 'background.paper',
+                                    fontSize: '0.85rem',
+                                    fontWeight: 600,
+                                    '& .MuiSelect-select': {
+                                        py: 0.75,
+                                        pl: 1.25,
+                                        pr: 3.5,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                    },
+                                }}
+                            >
+                                {LANGUAGES.map(lang => (
+                                    <MenuItem key={lang.code} value={lang.code}>
+                                        {lang.label}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
                     </Toolbar>
                 </Container>
             </AppBar>
@@ -98,11 +153,12 @@ function App() {
                             mb: 1.25,
                         }}
                     >
-                        Identify your chili pepper in seconds.
+                        {t('hero.title')}
                     </Typography>
                     <Typography variant="body1" color="text.secondary">
-                        Upload or snap a photo of a chili pepper to get instant top-5 predictions across{' '}
-                        <strong>{breeds.length} varieties</strong> — powered by a ResNet-18 model running completely inside your browser.
+                        {t('hero.bodyBefore')}
+                        <strong>{t('hero.bodyStrong', { count: breeds.length })}</strong>
+                        {t('hero.bodyAfter')}
                     </Typography>
                 </Box>
 
@@ -122,7 +178,7 @@ function App() {
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
                                 <CollectionsOutlinedIcon fontSize="small" color="primary" />
                                 <Typography sx={headingSx}>
-                                    Browse all {breeds.length} supported chili varieties
+                                    {t('explorer.accordionTitle', { count: breeds.length })}
                                 </Typography>
                             </Box>
                         </AccordionSummary>
@@ -138,7 +194,7 @@ function App() {
                         variant="h6"
                         sx={{ mb: 1.75, px: 0.5 }}
                     >
-                        Frequently Asked Questions
+                        {t('faq.heading')}
                     </Typography>
                     <Box>
                         <Accordion>
@@ -147,11 +203,11 @@ function App() {
                                 aria-controls="panel1a-content"
                                 id="panel1a-header"
                             >
-                                <Typography sx={headingSx}>How do I use this?</Typography>
+                                <Typography sx={headingSx}>{t('faq.q1')}</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography variant="body2" color="text.secondary">
-                                    First load the model, then tap the dropzone to take or choose a photo, drag and drop an image file onto it, paste an image from your clipboard, or click one of the sample peppers. Note that {breeds.length} different chili types are supported — if your image shows a different variety, the prediction will not be accurate.
+                                    {t('faq.a1', { count: breeds.length })}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
@@ -161,12 +217,14 @@ function App() {
                                 aria-controls="panel2a-content"
                                 id="panel2a-header"
                             >
-                                <Typography sx={headingSx}>What chili types does the classifier know?</Typography>
+                                <Typography sx={headingSx}>{t('faq.q2')}</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography variant="body2" color="text.secondary">
-                                    The dataset for this classifier was collected from web search. Training dataset contains {breeds.length} different types.
-                                    Here is a list of all of them: {breeds.map(breed => getBreed(breed)).join(', ')}.
+                                    {t('faq.a2', {
+                                        count: breeds.length,
+                                        list: breeds.map(breed => getBreed(breed)).join(', '),
+                                    })}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
@@ -176,11 +234,11 @@ function App() {
                                 aria-controls="panel3a-content"
                                 id="panel3a-header"
                             >
-                                <Typography sx={headingSx}>What is this good for?</Typography>
+                                <Typography sx={headingSx}>{t('faq.q3')}</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography variant="body2" color="text.secondary">
-                                    This app helps fellow chili lovers identify their pepper varieties. It is also a showcase of how deep learning can solve fine-grained visual recognition tasks right in the browser.
+                                    {t('faq.a3')}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
@@ -190,11 +248,11 @@ function App() {
                                 aria-controls="panel4a-content"
                                 id="panel4a-header"
                             >
-                                <Typography sx={headingSx}>What happens to my data?</Typography>
+                                <Typography sx={headingSx}>{t('faq.q4')}</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography variant="body2" color="text.secondary">
-                                    No image that you take with or add to this application is uploaded or stored on any server. Your images never leave your device, because all preprocessing and neural network inference run locally in your browser via WebAssembly.
+                                    {t('faq.a4')}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
@@ -204,19 +262,19 @@ function App() {
                                 aria-controls="panel5a-content"
                                 id="panel5a-header"
                             >
-                                <Typography sx={headingSx}>Credits</Typography>
+                                <Typography sx={headingSx}>{t('faq.q5')}</Typography>
                             </AccordionSummary>
                             <AccordionDetails>
                                 <Typography variant="body2" color="text.secondary">
-                                    The machine learning workflow and training concepts come from the excellent{' '}
+                                    {t('faq.a5Part1')}
                                     <Link href="https://course.fast.ai/" target="_blank" rel="noopener noreferrer">
-                                        fast.ai course
+                                        {t('faq.a5Link1')}
                                     </Link>
-                                    . The original web app template was inspired by{' '}
-                                    <Link href="https://github.com/davidpfahler/react-ml-app/" target="_blank" rel="noopener noreferrer">
-                                        David Pfahler
+                                    {t('faq.a5Part2')}
+                                    <Link href="https://tisza.dev" target="_blank" rel="noopener noreferrer">
+                                        {t('faq.a5Link2')}
                                     </Link>
-                                    .
+                                    {t('faq.a5Part3')}
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
@@ -236,7 +294,7 @@ function App() {
             >
                 <Container maxWidth="lg">
                     <Typography variant="caption" color="text.secondary">
-                        Deep Chili Classifier · Powered by ONNX Runtime Web &amp; ResNet-18 · All inference runs locally in your browser
+                        {t('footer.text')}
                     </Typography>
                 </Container>
             </Box>

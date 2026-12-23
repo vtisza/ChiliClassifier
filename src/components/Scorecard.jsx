@@ -15,8 +15,11 @@ import Typography from '@mui/material/Typography';
 import Alert from '@mui/material/Alert';
 import CloseIcon from '@mui/icons-material/Close';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import classes from './classes';
+import { useI18n } from '../i18n';
 
 export default function Scorecard({ items }) {
+    const { t } = useI18n();
     const [selectedItem, setSelectedItem] = useState(null);
 
     if (!items || items.length === 0) return null;
@@ -44,11 +47,11 @@ export default function Scorecard({ items }) {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <AutoAwesomeIcon sx={{ fontSize: 18, color: 'primary.main' }} />
                         <Typography variant="subtitle1" fontWeight={700}>
-                            Top Predictions
+                            {t('results.title')}
                         </Typography>
                     </Box>
                     <Typography variant="caption" color="text.secondary">
-                        Click a match to compare
+                        {t('results.hint')}
                     </Typography>
                 </Box>
 
@@ -62,7 +65,7 @@ export default function Scorecard({ items }) {
                                 fontSize: '0.82rem',
                             }}
                         >
-                            Low confidence match. Try a clearer, well-lit close-up of the chili pepper — or it may not be among the 142 supported varieties.
+                            {t('results.lowConfidence', { count: classes.length })}
                         </Alert>
                     </Box>
                 )}
@@ -95,7 +98,7 @@ export default function Scorecard({ items }) {
                             >
                                 <ListItemAvatar sx={{ minWidth: isTop ? 68 : 54 }}>
                                     <Avatar
-                                        alt={`image of ${name}`}
+                                        alt={t('results.imageAlt', { name })}
                                         src={avatar}
                                         variant="rounded"
                                         sx={{
@@ -142,7 +145,7 @@ export default function Scorecard({ items }) {
                                             </Typography>
                                             {isTop && (
                                                 <Chip
-                                                    label="Top match"
+                                                    label={t('results.topMatchChip')}
                                                     size="small"
                                                     color="primary"
                                                     variant="outlined"
@@ -207,10 +210,10 @@ export default function Scorecard({ items }) {
                                     {selectedItem.name}
                                 </Typography>
                                 <Typography variant="caption" color="text.secondary">
-                                    Reference photo · {selectedItem.percentage}% confidence
+                                    {t('results.referenceConfidence', { percentage: selectedItem.percentage })}
                                 </Typography>
                             </Box>
-                            <IconButton aria-label="Close preview" onClick={() => setSelectedItem(null)}>
+                            <IconButton aria-label={t('common.closePreview')} onClick={() => setSelectedItem(null)}>
                                 <CloseIcon />
                             </IconButton>
                         </DialogTitle>
@@ -218,7 +221,7 @@ export default function Scorecard({ items }) {
                             <Box
                                 component="img"
                                 src={selectedItem.avatar}
-                                alt={`Reference photo of ${selectedItem.name}`}
+                                alt={t('results.referenceAlt', { name: selectedItem.name })}
                                 sx={{
                                     width: '100%',
                                     aspectRatio: '1 / 1',

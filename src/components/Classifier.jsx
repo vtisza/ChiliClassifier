@@ -17,6 +17,7 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import { InfoSnackbar, LoadingSnackbar, ErrorSnackbar, SuccessSnackbar } from './Snackbars';
 import DropImageCard from './DropImageCard';
 import { fetchImage, getBreed, getBreedImg, loadModel, runModel } from './utils';
+import { useI18n } from '../i18n';
 
 const SAMPLE_VARIETIES = [
     'Carolina_Reaper',
@@ -28,6 +29,7 @@ const SAMPLE_VARIETIES = [
 ];
 
 export default function Classifier({ externalSample, onExternalSampleConsumed }) {
+    const { t } = useI18n();
     const sessionRef = useRef(null);
     const canvas = useRef(null);
     const manualInputRef = useRef(null);
@@ -53,7 +55,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
             setLoaded(true);
         } catch (err) {
             console.error('Failed to load model:', err);
-            setModelError('Could not load the model. Please check your connection and try again.');
+            setModelError('error.modelLoad');
         } finally {
             setIsLoading(false);
         }
@@ -125,7 +127,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
         })).catch(err => {
             if (!cancelled) {
                 console.error('Failed to load image:', err);
-                setImageError('Could not read that image. Please try another photo.');
+                setImageError('error.imageLoad');
                 setFile(null);
             }
         });
@@ -150,7 +152,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
         } catch (err) {
             if (!cancelled) {
                 console.error('Inference failed:', err);
-                setInferenceError('Classification failed. Please try a different photo.');
+                setInferenceError('error.inference');
             }
         }
 
@@ -170,43 +172,43 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
         if (modelError) {
             return (
                 <Stack spacing={1.25}>
-                    <ErrorSnackbar message={modelError} />
+                    <ErrorSnackbar message={t(modelError)} />
                     <Button
                         variant="outlined"
                         startIcon={<RefreshIcon />}
                         onClick={startLoadModel}
                         sx={{ alignSelf: 'flex-start' }}
                     >
-                        Retry loading model
+                        {t('model.retry')}
                     </Button>
                 </Stack>
             );
         }
         if (imageError) {
-            return <ErrorSnackbar message={imageError} />;
+            return <ErrorSnackbar message={t(imageError)} />;
         }
         if (inferenceError) {
-            return <ErrorSnackbar message={inferenceError} />;
+            return <ErrorSnackbar message={t(inferenceError)} />;
         }
         if (!loaded && isLoading) {
-            return <LoadingSnackbar message="Loading model..." />;
+            return <LoadingSnackbar message={t('status.loadingModel')} />;
         }
         if (isProcessingImage) {
-            return <LoadingSnackbar message="Loading image..." />;
+            return <LoadingSnackbar message={t('status.loadingImage')} />;
         }
         if (isRunningModel) {
-            return <LoadingSnackbar message="Running model..." />;
+            return <LoadingSnackbar message={t('status.runningModel')} />;
         }
         if (loaded && !file) {
-            return <InfoSnackbar message="Add or take a picture..." />;
+            return <InfoSnackbar message={t('status.addPhoto')} />;
         }
         if (!loaded && file) {
             return (
-                <InfoSnackbar message="Photo ready — load the model to identify this chili pepper." />
+                <InfoSnackbar message={t('status.photoReady')} />
             );
         }
         if (loaded && outputData) {
-            return <SuccessSnackbar message="Classification complete. Try another photo anytime!" />;
+            return <SuccessSnackbar message={t('status.complete')} />;
         }
         return null;
     };
@@ -251,7 +253,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                         onClick={() => manualInputRef.current?.click()}
                         fullWidth
                     >
-                        {file ? 'Replace photo' : 'Choose photo'}
+                        {file ? t('action.replacePhoto') : t('action.choosePhoto')}
                     </Button>
                     {file && (
                         <Button
@@ -261,7 +263,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                             onClick={handleClear}
                             sx={{ flexShrink: 0, borderColor: 'divider' }}
                         >
-                            Clear
+                            {t('action.clear')}
                         </Button>
                     )}
                 </Stack>
@@ -280,7 +282,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                         fontWeight={600}
                         sx={{ display: 'block', mb: 1, textAlign: 'center' }}
                     >
-                        Or try a sample pepper:
+                        {t('samples.label')}
                     </Typography>
                     <Box
                         sx={{
@@ -299,7 +301,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                                     <Box
                                         component="button"
                                         type="button"
-                                        aria-label={`Try sample ${label}`}
+                                        aria-label={t('samples.ariaLabel', { name: label })}
                                         onClick={() => handleSelectSample(varietyId)}
                                         sx={{
                                             p: 0,
@@ -365,12 +367,12 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                         </Box>
                         <Box sx={{ minWidth: 0 }}>
                             <Typography variant="subtitle2" fontWeight={700}>
-                                {loaded ? 'ResNet-18 Model Ready' : 'In-Browser AI Model'}
+                                {loaded ? t('model.titleReady') : t('model.titleIdle')}
                             </Typography>
                             <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
                                 {loaded
-                                    ? 'Runs locally via WebAssembly — images never leave your device.'
-                                    : 'Downloaded once and cached in your browser for private inference.'}
+                                    ? t('model.descReady')
+                                    : t('model.descIdle')}
                             </Typography>
                         </Box>
                     </Box>
@@ -383,13 +385,13 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                             onClick={startLoadModel}
                             sx={{ flexShrink: 0 }}
                         >
-                            Load model (48 MB)
+                            {t('model.loadButton')}
                         </Button>
                     )}
 
                     {loaded && (
                         <Chip
-                            label="Ready"
+                            label={t('model.readyChip')}
                             color="secondary"
                             size="small"
                             sx={{ alignSelf: { xs: 'flex-start', sm: 'center' }, px: 1 }}
@@ -414,26 +416,26 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                         }}
                     >
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
-                            How it works
+                            {t('steps.heading')}
                         </Typography>
                         <Stack spacing={1.5} sx={{ mt: 1.5 }}>
                             {[
                                 {
                                     step: '1',
-                                    title: 'Load the neural network',
-                                    desc: 'Click "Load model (48 MB)" to initialize the ResNet-18 classifier locally in your browser.',
+                                    title: t('steps.1.title'),
+                                    desc: t('steps.1.desc'),
                                     done: loaded,
                                 },
                                 {
                                     step: '2',
-                                    title: 'Add a chili photo',
-                                    desc: 'Drop an image, choose from your device, paste from clipboard, or click a sample thumbnail.',
+                                    title: t('steps.2.title'),
+                                    desc: t('steps.2.desc'),
                                     done: !!file,
                                 },
                                 {
                                     step: '3',
-                                    title: 'Get your top 5 matches',
-                                    desc: 'See ranked varieties with confidence percentages and compare with reference photos.',
+                                    title: t('steps.3.title'),
+                                    desc: t('steps.3.desc'),
                                     done: !!outputData,
                                 },
                             ].map(item => (

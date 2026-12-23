@@ -3,8 +3,10 @@ import InsertPhotoIcon from '@mui/icons-material/InsertPhoto';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { useI18n } from '../i18n';
 
 export default function DropzoneIcon({ fileLoaded, isDragActive }) {
+    const { t } = useI18n();
     if (fileLoaded) {
         return null;
     }
@@ -25,10 +27,10 @@ export default function DropzoneIcon({ fileLoaded, isDragActive }) {
             >
                 <CheckCircleIcon sx={{ fontSize: 56, color: 'secondary.main' }} />
                 <Typography variant="subtitle1" fontWeight={700} color="secondary.dark">
-                    Drop to classify
+                    {t('drop.activeTitle')}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                    Release your chili photo here
+                    {t('drop.activeSubtitle')}
                 </Typography>
             </Box>
         );
@@ -62,13 +64,13 @@ export default function DropzoneIcon({ fileLoaded, isDragActive }) {
                 <InsertPhotoIcon sx={{ fontSize: 34, color: 'primary.main' }} />
             </Box>
             <Typography variant="subtitle1" fontWeight={700} color="text.primary">
-                Drop a chili photo here
+                {t('drop.idleTitle')}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-                Click to browse, take a photo, or paste (Ctrl/⌘ + V)
+                {t('drop.idleSubtitle')}
             </Typography>
             <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, opacity: 0.85 }}>
-                JPG, PNG, WebP · Auto-cropped to 224×224
+                {t('drop.idleHint')}
             </Typography>
         </Box>
     );

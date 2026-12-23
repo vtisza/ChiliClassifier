@@ -3,17 +3,19 @@ import DropzoneIcon from './DropzoneIcon';
 import { useDropzone } from 'react-dropzone';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
+import { useI18n } from '../i18n';
 
 export default function DropImageCard({ setFile, canvasRef, fileLoaded, onError, disabled = false }) {
+    const { t } = useI18n();
     const onDrop = useCallback(acceptedFiles => {
         if (acceptedFiles.length > 1) {
-            onError?.('Please drop only one image at a time.');
+            onError?.('drop.errorMultiple');
             return console.log('can only handle one file at a time');
         }
         if (acceptedFiles.length === 0) return;
         const file = acceptedFiles[0];
         if (!file.type.startsWith('image')) {
-            onError?.('Please select a valid image file (JPG, PNG, WebP, etc.).');
+            onError?.('drop.errorInvalid');
             return console.log('file must be an image');
         }
         onError?.(null);
@@ -88,7 +90,7 @@ export default function DropImageCard({ setFile, canvasRef, fileLoaded, onError,
                 }}
             />
             <input
-                aria-label="Image Dropzone"
+                aria-label={t('drop.ariaLabel')}
                 style={{ zIndex: 2, position: 'absolute' }}
                 {...getInputProps()}
             />
