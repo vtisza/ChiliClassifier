@@ -2,13 +2,191 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="./favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#C62828" />
+    <title>Deep Chili Classifier — Identify 142 Chili Pepper Varieties in Your Browser</title>
     <meta
       name="description"
-      content="Identify 142 chili pepper varieties privately in your browser using deep learning."
+      content="Identify 142 chili pepper varieties privately in your browser using a ResNet-18 deep learning model via ONNX Runtime Web. Free, instant top-5 predictions with zero image uploads."
     />
+    <meta
+      name="keywords"
+      content="chili pepper classifier, pepper identifier, chili variety identification, hot pepper identifier, capsicum classifier, in-browser AI, ResNet-18, ONNX Runtime Web, private image classifier"
+    />
+    <meta name="author" content="tisza.dev" />
+    <meta name="application-name" content="Deep Chili Classifier" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
+    />
+
+    <link rel="canonical" href="https://tisza.dev/ChiliClassifier/" />
+    <link rel="alternate" hreflang="en" href="https://tisza.dev/ChiliClassifier/" />
+    <link rel="alternate" hreflang="hu" href="https://tisza.dev/ChiliClassifier/?lang=hu" />
+    <link rel="alternate" hreflang="es" href="https://tisza.dev/ChiliClassifier/?lang=es" />
+    <link rel="alternate" hreflang="fr" href="https://tisza.dev/ChiliClassifier/?lang=fr" />
+    <link rel="alternate" hreflang="de" href="https://tisza.dev/ChiliClassifier/?lang=de" />
+    <link rel="alternate" hreflang="zh" href="https://tisza.dev/ChiliClassifier/?lang=zh" />
+    <link rel="alternate" hreflang="x-default" href="https://tisza.dev/ChiliClassifier/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://tisza.dev/ChiliClassifier/llms.txt"
+      title="LLM-friendly summary"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Deep Chili Classifier" />
+    <meta property="og:title" content="Deep Chili Classifier — Identify 142 Chili Pepper Varieties" />
+    <meta
+      property="og:description"
+      content="Upload or snap a photo of a chili pepper to get instant top-5 predictions across 142 varieties. 100% on-device inference via WebAssembly — images never leave your device."
+    />
+    <meta property="og:url" content="https://tisza.dev/ChiliClassifier/" />
+    <meta
+      property="og:image"
+      content="https://tisza.dev/ChiliClassifier/images/Carolina_Reaper.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="299" />
+    <meta property="og:image:height" content="299" />
+    <meta property="og:image:alt" content="Carolina Reaper chili pepper reference photo" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="hu_HU" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Deep Chili Classifier — Identify 142 Chili Pepper Varieties" />
+    <meta
+      name="twitter:description"
+      content="Free, private in-browser AI that identifies 142 chili pepper varieties from a photo using ResNet-18 and ONNX Runtime Web."
+    />
+    <meta
+      name="twitter:image"
+      content="https://tisza.dev/ChiliClassifier/images/Carolina_Reaper.jpg"
+    />
+    <meta name="twitter:image:alt" content="Carolina Reaper chili pepper reference photo" />
+
+    <!-- Structured Data (JSON-LD) for Search & AI Answer Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://tisza.dev/ChiliClassifier/#webapp",
+            "name": "Deep Chili Classifier",
+            "alternateName": "Chili Pepper Classifier",
+            "url": "https://tisza.dev/ChiliClassifier/",
+            "description": "A free, privacy-first web application that identifies 142 chili pepper varieties from a photo directly in your browser using a ResNet-18 ONNX model and WebAssembly.",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Plant & Food Identification",
+            "operatingSystem": "Any (modern web browser with WebAssembly)",
+            "browserRequirements": "Requires JavaScript and WebAssembly support.",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "tisza.dev",
+              "url": "https://tisza.dev"
+            },
+            "image": "https://tisza.dev/ChiliClassifier/images/Carolina_Reaper.jpg",
+            "inLanguage": ["en", "hu", "es", "fr", "de", "zh"],
+            "featureList": [
+              "Identifies 142 chili pepper varieties from a single photo",
+              "Top-5 ranked predictions with confidence percentages",
+              "100% client-side inference via ResNet-18 and ONNX Runtime Web (WebAssembly)",
+              "Complete privacy: uploaded images never leave your device",
+              "Supports drag-and-drop, camera capture, clipboard paste, and sample photos",
+              "Available in 6 languages: English, Hungarian, Spanish, French, German, and Chinese"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://tisza.dev/ChiliClassifier/#howto",
+            "name": "How to identify a chili pepper variety with Deep Chili Classifier",
+            "description": "Classify a chili pepper photo locally in your browser in three simple steps.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Load the neural network",
+                "text": "Click \"Load model (48 MB)\" to initialize the ResNet-18 classifier locally in your browser via WebAssembly."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Add a chili photo",
+                "text": "Drop an image, choose from your device, take a photo, paste from your clipboard, or click a sample thumbnail."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Get your top 5 matches",
+                "text": "See ranked chili pepper varieties with confidence percentages and compare with reference photos."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://tisza.dev/ChiliClassifier/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I use this?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "First load the model, then tap the dropzone to take or choose a photo, drag and drop an image file onto it, paste an image from your clipboard, or click one of the sample peppers. Note that 142 different chili types are supported — if your image shows a different variety, the prediction will not be accurate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What chili types does the classifier know?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The dataset for this classifier was collected from web search. The training dataset contains 142 different types: 7 Pot Barrackpore, 7 Pot Brain Strain, 7 Pot Bubblegum, 7 Pot Douglah, 7 Pot Jonah, 7 Pot Primo, Aji Amarillo, Aji Charapita, Aji Chombo, Aji Colorado, Aji Dulce, Aji Omnicolor, Aji Panca, Aji Pineapple, Aleppo Pepper, Anaheim Pepper, Ancho Pepper, Apache Pepper, Aurora Pepper, Banana Pepper, Beaver Dam Pepper, Bell Pepper, Bhut Jolokia Chocolate, Bishops Crown Pepper, Black Cobra Pepper, Black Cuban Pepper, Black Hungarian Pepper, Black Pearl Pepper, Black Prince Pepper, Bode Pepper, Bolivian Rainbow Pepper, Bulgarian Carrot Pepper, Byadgi Chili, Cajun Belle Pepper, Calico Pepper, California Wonder Pepper, Caribbean Red Habanero, Carmen Pepper, Carolina Reaper, Cascabel Pepper, Cayenne Pepper, Charleston Hot Pepper, Cheiro Roxa, Cherry Bomb Pepper, Chilaca Pepper, Chile De Arbol, Chilly Chili, Chiltepin Pepper, Chimayo Pepper, Chipotle Pepper, Chocolate Habanero, Count Dracula Pepper, Cowhorn Pepper, Cubanelle Pepper, Datil Pepper, Devils Tongue Pepper, Dorset Naga, Dragons Breath Pepper, Dundicut Pepper, Espelette Pepper, Explosive Ember Pepper, Fatalii Pepper, Filius Blue Pepper, Fish Pepper, Fresno Pepper, Ghost Pepper, Goat Pepper, Guajillo Pepper, Guindilla Pepper, Gypsy Pepper, Habanero Pepper, Hatch Pepper, Hinkelhatz Pepper, Holy Mole Pepper, Hot Paper Lantern, Hungarian Wax Pepper, Inca Red Drop Pepper, Infinity Pepper, Italian Long Hot Pepper, Jalafuego Pepper, Jalapeño Pepper, Japones Pepper, Jwala Pepper, Kashmiri Chili, Komodo Dragon Pepper, Lemon Drop Pepper, Little Elf Pepper, Madame Jeanette Pepper, Malagueta Pepper, Manzano Pepper, Mariachi Pepper, Medusa Pepper, Melrose Pepper, Mexibell Pepper, Mulato Pepper, Naga Morich, Naga Viper, NuMex Big Jim, NuMex Centennial, NuMex Twilight, Padron Pepper, Pasilla Pepper, Peperone Di Senise, Peppadew Pepper, Pepper X, Pepperoncini, Pequin Pepper, Peruvian White Habanero, Peter Pepper, Pimento Pepper, Piquillo Pepper, Poblano Pepper, Prairie Fire Pepper, Pretty In Purple Pepper, Purple Beauty Pepper, Purple Jalapeño Pepper, Red Savina Habanero, Roatan Pumpkin Habanero, Rocotillo Pepper, Rocoto Pepper, Rooster Spur Pepper, Royal Black Pepper, Sandia Pepper, Sangria Pepper, Santa Fe Grande Pepper, Satans Kiss Pepper, Scotch Bonnet Pepper, Serrano Pepper, Shishito Pepper, Siling Labuyo, Sport Pepper, Super Chili Pepper, Tabasco Pepper, Tangerine Dream Pepper, Thai Pepper, Tien Tsin Pepper, Trinidad 7 Pot Pepper, Trinidad Moruga Scorpion, Trinidad Perfume, Trinidad Scorpion Butch-T, Trinidad Scorpion Chocolate, Wiri Wiri Pepper."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is this good for?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This app helps fellow chili lovers identify their pepper varieties. It is also a showcase of how deep learning can solve fine-grained visual recognition tasks right in the browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No image that you take with or add to this application is uploaded or stored on any server. Your images never leave your device, because all preprocessing and neural network inference run locally in your browser via WebAssembly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Credits",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The machine learning workflow and training concepts come from the fast.ai course (https://course.fast.ai/). Built by tisza.dev (https://tisza.dev)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="./favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,11 +195,72 @@
     />
     <link rel="apple-touch-icon" href="./favicon.ico" />
     <link rel="manifest" href="./manifest.json" />
-    <title>Deep Chili Classifier</title>
-    <script type="module" crossorigin src="/ChiliClassifier/assets/index-c4aPb5LH.js"></script>
+    <script type="module" crossorigin src="/ChiliClassifier/assets/index-CrayQkYZ.js"></script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <noscript>
+      You need to enable JavaScript to run the interactive chili pepper classifier in your browser.
+    </noscript>
+    <div id="root">
+      <main>
+        <header>
+          <h1>Deep Chili Classifier — Identify 142 Chili Pepper Varieties</h1>
+          <p>
+            Upload or snap a photo of a chili pepper to get instant top-5 predictions across
+            <strong>142 varieties</strong> — powered by a ResNet-18 model running completely inside
+            your browser via ONNX Runtime Web and WebAssembly. Your images never leave your device.
+          </p>
+        </header>
+        <section>
+          <h2>How it works</h2>
+          <ol>
+            <li><strong>Load the neural network:</strong> Download and cache the 48 MB ResNet-18 ONNX model locally in your browser.</li>
+            <li><strong>Add a chili photo:</strong> Drop an image, choose from your device, take a photo, paste from clipboard, or select a sample pepper.</li>
+            <li><strong>Get your top 5 matches:</strong> View ranked chili varieties with confidence percentages and compare with reference photos.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Frequently Asked Questions</h2>
+          <h3>What happens to my data?</h3>
+          <p>
+            No image is uploaded or stored on any server. All preprocessing and neural network
+            inference run locally in your browser via WebAssembly.
+          </p>
+          <h3>What chili types does the classifier know?</h3>
+          <p>
+            The model recognizes 142 chili pepper varieties: 7 Pot Barrackpore, 7 Pot Brain Strain,
+            7 Pot Bubblegum, 7 Pot Douglah, 7 Pot Jonah, 7 Pot Primo, Aji Amarillo, Aji Charapita,
+            Aji Chombo, Aji Colorado, Aji Dulce, Aji Omnicolor, Aji Panca, Aji Pineapple, Aleppo
+            Pepper, Anaheim Pepper, Ancho Pepper, Apache Pepper, Aurora Pepper, Banana Pepper,
+            Beaver Dam Pepper, Bell Pepper, Bhut Jolokia Chocolate, Bishops Crown Pepper, Black
+            Cobra Pepper, Black Cuban Pepper, Black Hungarian Pepper, Black Pearl Pepper, Black
+            Prince Pepper, Bode Pepper, Bolivian Rainbow Pepper, Bulgarian Carrot Pepper, Byadgi
+            Chili, Cajun Belle Pepper, Calico Pepper, California Wonder Pepper, Caribbean Red
+            Habanero, Carmen Pepper, Carolina Reaper, Cascabel Pepper, Cayenne Pepper, Charleston
+            Hot Pepper, Cheiro Roxa, Cherry Bomb Pepper, Chilaca Pepper, Chile De Arbol, Chilly
+            Chili, Chiltepin Pepper, Chimayo Pepper, Chipotle Pepper, Chocolate Habanero, Count
+            Dracula Pepper, Cowhorn Pepper, Cubanelle Pepper, Datil Pepper, Devils Tongue Pepper,
+            Dorset Naga, Dragons Breath Pepper, Dundicut Pepper, Espelette Pepper, Explosive Ember
+            Pepper, Fatalii Pepper, Filius Blue Pepper, Fish Pepper, Fresno Pepper, Ghost Pepper,
+            Goat Pepper, Guajillo Pepper, Guindilla Pepper, Gypsy Pepper, Habanero Pepper, Hatch
+            Pepper, Hinkelhatz Pepper, Holy Mole Pepper, Hot Paper Lantern, Hungarian Wax Pepper,
+            Inca Red Drop Pepper, Infinity Pepper, Italian Long Hot Pepper, Jalafuego Pepper,
+            Jalapeño Pepper, Japones Pepper, Jwala Pepper, Kashmiri Chili, Komodo Dragon Pepper,
+            Lemon Drop Pepper, Little Elf Pepper, Madame Jeanette Pepper, Malagueta Pepper, Manzano
+            Pepper, Mariachi Pepper, Medusa Pepper, Melrose Pepper, Mexibell Pepper, Mulato Pepper,
+            Naga Morich, Naga Viper, NuMex Big Jim, NuMex Centennial, NuMex Twilight, Padron Pepper,
+            Pasilla Pepper, Peperone Di Senise, Peppadew Pepper, Pepper X, Pepperoncini, Pequin
+            Pepper, Peruvian White Habanero, Peter Pepper, Pimento Pepper, Piquillo Pepper, Poblano
+            Pepper, Prairie Fire Pepper, Pretty In Purple Pepper, Purple Beauty Pepper, Purple
+            Jalapeño Pepper, Red Savina Habanero, Roatan Pumpkin Habanero, Rocotillo Pepper, Rocoto
+            Pepper, Rooster Spur Pepper, Royal Black Pepper, Sandia Pepper, Sangria Pepper, Santa Fe
+            Grande Pepper, Satans Kiss Pepper, Scotch Bonnet Pepper, Serrano Pepper, Shishito
+            Pepper, Siling Labuyo, Sport Pepper, Super Chili Pepper, Tabasco Pepper, Tangerine Dream
+            Pepper, Thai Pepper, Tien Tsin Pepper, Trinidad 7 Pot Pepper, Trinidad Moruga Scorpion,
+            Trinidad Perfume, Trinidad Scorpion Butch-T, Trinidad Scorpion Chocolate, Wiri Wiri Pepper.
+          </p>
+        </section>
+      </main>
+    </div>
   </body>
 </html>
