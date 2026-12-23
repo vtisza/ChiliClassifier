@@ -295,6 +295,10 @@ function App() {
                 <Container maxWidth="lg">
                     <Typography variant="caption" color="text.secondary">
                         {t('footer.text')}
+                        {' · '}
+                        <Link href="https://tisza.dev" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
+                            tisza.dev
+                        </Link>
                     </Typography>
                 </Container>
             </Box>
