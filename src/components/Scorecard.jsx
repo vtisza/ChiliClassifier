@@ -1,0 +1,237 @@
+import React, { useState } from 'react';
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Chip from '@mui/material/Chip';
+import Dialog from '@mui/material/Dialog';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import IconButton from '@mui/material/IconButton';
+import LinearProgress from '@mui/material/LinearProgress';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemAvatar from '@mui/material/ListItemAvatar';
+import Typography from '@mui/material/Typography';
+import Alert from '@mui/material/Alert';
+import CloseIcon from '@mui/icons-material/Close';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+
+export default function Scorecard({ items }) {
+    const [selectedItem, setSelectedItem] = useState(null);
+
+    if (!items || items.length === 0) return null;
+
+    const topItem = items[0];
+    const topConfidence = Number.parseFloat(topItem.percentage);
+    const isLowConfidence = Number.isFinite(topConfidence) && topConfidence < 35;
+
+    return (
+        <>
+            <Card sx={{ width: '100%', overflow: 'hidden' }}>
+                <Box
+                    sx={{
+                        px: 2.5,
+                        py: 2,
+                        borderBottom: '1px solid',
+                        borderColor: 'divider',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 1,
+                        bgcolor: 'rgba(250, 246, 241, 0.7)',
+                    }}
+                >
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                        <AutoAwesomeIcon sx={{ fontSize: 18, color: 'primary.main' }} />
+                        <Typography variant="subtitle1" fontWeight={700}>
+                            Top Predictions
+                        </Typography>
+                    </Box>
+                    <Typography variant="caption" color="text.secondary">
+                        Click a match to compare
+                    </Typography>
+                </Box>
+
+                {isLowConfidence && (
+                    <Box sx={{ px: 2.5, pt: 2 }}>
+                        <Alert
+                            severity="warning"
+                            sx={{
+                                borderRadius: 2,
+                                py: 0.5,
+                                fontSize: '0.82rem',
+                            }}
+                        >
+                            Low confidence match. Try a clearer, well-lit close-up of the chili pepper — or it may not be among the 142 supported varieties.
+                        </Alert>
+                    </Box>
+                )}
+
+                <List sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+                    {items.map(({ avatar, name, percentage }, index) => {
+                        const id = `${name}-${percentage}`;
+                        const value = Math.max(0, Math.min(100, Number.parseFloat(percentage) || 0));
+                        const isTop = index === 0;
+
+                        return (
+                            <ListItem
+                                key={id}
+                                onClick={() => setSelectedItem({ avatar, name, percentage })}
+                                sx={{
+                                    px: 1.75,
+                                    py: isTop ? 1.75 : 1.25,
+                                    borderRadius: 2.5,
+                                    border: '1px solid',
+                                    borderColor: isTop ? 'rgba(198, 40, 40, 0.28)' : 'divider',
+                                    bgcolor: isTop ? 'rgba(198, 40, 40, 0.04)' : 'background.paper',
+                                    cursor: 'pointer',
+                                    transition: 'border-color 160ms ease, background-color 160ms ease, transform 160ms ease',
+                                    '&:hover': {
+                                        borderColor: isTop ? 'primary.main' : 'rgba(198, 40, 40, 0.4)',
+                                        bgcolor: isTop ? 'rgba(198, 40, 40, 0.07)' : 'rgba(250, 246, 241, 0.9)',
+                                        transform: 'translateY(-1px)',
+                                    },
+                                }}
+                            >
+                                <ListItemAvatar sx={{ minWidth: isTop ? 68 : 54 }}>
+                                    <Avatar
+                                        alt={`image of ${name}`}
+                                        src={avatar}
+                                        variant="rounded"
+                                        sx={{
+                                            width: isTop ? 56 : 42,
+                                            height: isTop ? 56 : 42,
+                                            borderRadius: 2,
+                                            border: '1px solid',
+                                            borderColor: 'divider',
+                                        }}
+                                    />
+                                </ListItemAvatar>
+                                <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+                                    <Box
+                                        sx={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: 1,
+                                            mb: 0.75,
+                                        }}
+                                    >
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
+                                            <Typography
+                                                variant="caption"
+                                                fontWeight={700}
+                                                sx={{
+                                                    color: isTop ? 'primary.contrastText' : 'text.secondary',
+                                                    bgcolor: isTop ? 'primary.main' : 'rgba(35, 24, 21, 0.07)',
+                                                    px: 0.85,
+                                                    py: 0.15,
+                                                    borderRadius: 1,
+                                                    flexShrink: 0,
+                                                }}
+                                            >
+                                                #{index + 1}
+                                            </Typography>
+                                            <Typography
+                                                variant={isTop ? 'subtitle1' : 'body2'}
+                                                fontWeight={isTop ? 700 : 600}
+                                                noWrap
+                                                title={name}
+                                            >
+                                                {name}
+                                            </Typography>
+                                            {isTop && (
+                                                <Chip
+                                                    label="Top match"
+                                                    size="small"
+                                                    color="primary"
+                                                    variant="outlined"
+                                                    sx={{
+                                                        height: 20,
+                                                        fontSize: '0.68rem',
+                                                        display: { xs: 'none', sm: 'inline-flex' },
+                                                    }}
+                                                />
+                                            )}
+                                        </Box>
+                                        <Typography
+                                            variant={isTop ? 'subtitle1' : 'body2'}
+                                            fontWeight={700}
+                                            color={isTop ? 'primary.main' : 'text.primary'}
+                                            sx={{ fontVariantNumeric: 'tabular-nums', flexShrink: 0 }}
+                                        >
+                                            {percentage}%
+                                        </Typography>
+                                    </Box>
+                                    <LinearProgress
+                                        variant="determinate"
+                                        value={value}
+                                        color={isTop ? 'primary' : 'secondary'}
+                                        sx={{
+                                            height: isTop ? 8 : 6,
+                                            borderRadius: 99,
+                                            bgcolor: 'rgba(35, 24, 21, 0.08)',
+                                            '& .MuiLinearProgress-bar': {
+                                                borderRadius: 99,
+                                            },
+                                        }}
+                                    />
+                                </Box>
+                            </ListItem>
+                        );
+                    })}
+                </List>
+            </Card>
+
+            <Dialog
+                open={!!selectedItem}
+                onClose={() => setSelectedItem(null)}
+                maxWidth="xs"
+                fullWidth
+                slotProps={{
+                    paper: { sx: { borderRadius: 3 } },
+                }}
+            >
+                {selectedItem && (
+                    <>
+                        <DialogTitle
+                            sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                pr: 1.5,
+                            }}
+                        >
+                            <Box>
+                                <Typography variant="h6" component="span" sx={{ display: 'block' }}>
+                                    {selectedItem.name}
+                                </Typography>
+                                <Typography variant="caption" color="text.secondary">
+                                    Reference photo · {selectedItem.percentage}% confidence
+                                </Typography>
+                            </Box>
+                            <IconButton aria-label="Close preview" onClick={() => setSelectedItem(null)}>
+                                <CloseIcon />
+                            </IconButton>
+                        </DialogTitle>
+                        <DialogContent sx={{ pt: 0 }}>
+                            <Box
+                                component="img"
+                                src={selectedItem.avatar}
+                                alt={`Reference photo of ${selectedItem.name}`}
+                                sx={{
+                                    width: '100%',
+                                    aspectRatio: '1 / 1',
+                                    objectFit: 'cover',
+                                    borderRadius: 2.5,
+                                    border: '1px solid',
+                                    borderColor: 'divider',
+                                }}
+                            />
+                        </DialogContent>
+                    </>
+                )}
+            </Dialog>
+        </>
+    );
+}
