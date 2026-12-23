@@ -8,14 +8,25 @@ import { useI18n } from '../i18n';
 
 export default function DropImageCard({ setFile, canvasRef, fileLoaded, onError, disabled = false }) {
     const { t } = useI18n();
-    const onDrop = useCallback(acceptedFiles => {
+    const onDrop = useCallback((acceptedFiles, fileRejections = []) => {
+        if (fileRejections.length > 0) {
+            const hasTooMany = fileRejections.some(rejection =>
+                rejection.errors?.some(err => err.code === 'too-many-files')
+            );
+            if (hasTooMany) {
+                onError?.('drop.errorMultiple');
+                return console.log('can only handle one file at a time');
+            }
+            onError?.('drop.errorInvalid');
+            return console.log('file must be an image');
+        }
         if (acceptedFiles.length > 1) {
             onError?.('drop.errorMultiple');
             return console.log('can only handle one file at a time');
         }
         if (acceptedFiles.length === 0) return;
         const file = acceptedFiles[0];
-        if (!file.type.startsWith('image')) {
+        if (!file.type.startsWith('image/')) {
             onError?.('drop.errorInvalid');
             return console.log('file must be an image');
         }
@@ -25,6 +36,8 @@ export default function DropImageCard({ setFile, canvasRef, fileLoaded, onError,
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
         onDrop,
+        accept: { 'image/*': [] },
+        multiple: false,
         disabled,
     });
 

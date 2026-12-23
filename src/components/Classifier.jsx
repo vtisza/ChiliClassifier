@@ -239,7 +239,11 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                     onChange={e => {
                         const selected = e.target.files?.[0];
                         if (selected) {
-                            handleSelectFile(selected);
+                            if (!selected.type.startsWith('image/')) {
+                                setImageError('drop.errorInvalid');
+                            } else {
+                                handleSelectFile(selected);
+                            }
                         }
                         e.target.value = '';
                     }}

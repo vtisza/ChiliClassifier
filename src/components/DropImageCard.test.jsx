@@ -25,6 +25,16 @@ describe('DropzoneIcon', () => {
 });
 
 describe('DropImageCard', () => {
+    it('sets accept="image/*" and multiple={false} on the file input', () => {
+        const { getByLabelText } = render(
+            <DropImageCard setFile={vi.fn()} canvasRef={{ current: null }} fileLoaded={false} />
+        );
+
+        const input = getByLabelText('file upload');
+        expect(input.getAttribute('accept')).toBe('image/*');
+        expect(input.hasAttribute('multiple')).toBe(false);
+    });
+
     it('accepts a single image file and calls setFile', async () => {
         const setFile = vi.fn();
         const canvasRef = { current: null };
@@ -43,9 +53,10 @@ describe('DropImageCard', () => {
 
     it('ignores non-image files', async () => {
         const setFile = vi.fn();
+        const onError = vi.fn();
         const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
         const { getByLabelText } = render(
-            <DropImageCard setFile={setFile} canvasRef={{ current: null }} fileLoaded={false} />
+            <DropImageCard setFile={setFile} onError={onError} canvasRef={{ current: null }} fileLoaded={false} />
         );
 
         const input = getByLabelText('file upload');
@@ -55,15 +66,17 @@ describe('DropImageCard', () => {
         await waitFor(() => {
             expect(logSpy).toHaveBeenCalledWith('file must be an image');
         });
+        expect(onError).toHaveBeenCalledWith('drop.errorInvalid');
         expect(setFile).not.toHaveBeenCalled();
         logSpy.mockRestore();
     });
 
     it('ignores multiple files dropped at once', async () => {
         const setFile = vi.fn();
+        const onError = vi.fn();
         const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
         const { getByLabelText } = render(
-            <DropImageCard setFile={setFile} canvasRef={{ current: null }} fileLoaded={false} />
+            <DropImageCard setFile={setFile} onError={onError} canvasRef={{ current: null }} fileLoaded={false} />
         );
 
         const input = getByLabelText('file upload');
@@ -74,6 +87,7 @@ describe('DropImageCard', () => {
         await waitFor(() => {
             expect(logSpy).toHaveBeenCalledWith('can only handle one file at a time');
         });
+        expect(onError).toHaveBeenCalledWith('drop.errorMultiple');
         expect(setFile).not.toHaveBeenCalled();
         logSpy.mockRestore();
     });
