@@ -1,0 +1,32 @@
+# Deep Chili Classifier
+
+> A free, privacy-first web application that identifies 142 chili pepper varieties from a photo directly in the browser using a ResNet-18 deep learning model and ONNX Runtime Web (WebAssembly).
+
+- URL: https://tisza.dev/ChiliClassifier/
+- Author: [tisza.dev](https://tisza.dev)
+- Cost: Free, no account required
+- Languages: English (`?lang=en`), Hungarian (`?lang=hu`), Spanish (`?lang=es`), French (`?lang=fr`), German (`?lang=de`), Chinese (`?lang=zh`)
+
+## Key Facts
+
+- **Model**: ResNet-18 (`chili-resnet18.onnx`, ~48 MB), downloaded once and cached in the browser.
+- **Runtime**: Client-side inference via `onnxruntime-web` using the WebAssembly (`wasm`) backend.
+- **Privacy**: 100% on-device. No image is ever uploaded to or stored on any server.
+- **Input**: Single image (JPG, PNG, WebP, etc.) via drag-and-drop, file picker, device camera, clipboard paste (`Ctrl/⌘ + V`), or built-in sample thumbnails. Images are EXIF-oriented and center-cropped to 224×224 pixels.
+- **Output**: Top-5 predicted chili pepper varieties ranked by softmax confidence percentage, each paired with a reference thumbnail for visual comparison.
+- **Credits**: Training concepts and ML workflow inspired by the [fast.ai course](https://course.fast.ai/). Built by [tisza.dev](https://tisza.dev).
+
+## How to Use
+
+1. Click **Load model (48 MB)** to download and initialize the ResNet-18 classifier locally in your browser.
+2. Add a chili pepper photo (drag-and-drop, upload, take a photo, paste from clipboard, or click a sample pepper).
+3. Review the top-5 ranked matches and compare your photo against the reference thumbnails.
+
+## Supported Chili Pepper Varieties (142)
+
+7 Pot Barrackpore, 7 Pot Brain Strain, 7 Pot Bubblegum, 7 Pot Douglah, 7 Pot Jonah, 7 Pot Primo, Aji Amarillo, Aji Charapita, Aji Chombo, Aji Colorado, Aji Dulce, Aji Omnicolor, Aji Panca, Aji Pineapple, Aleppo Pepper, Anaheim Pepper, Ancho Pepper, Apache Pepper, Aurora Pepper, Banana Pepper, Beaver Dam Pepper, Bell Pepper, Bhut Jolokia Chocolate, Bishops Crown Pepper, Black Cobra Pepper, Black Cuban Pepper, Black Hungarian Pepper, Black Pearl Pepper, Black Prince Pepper, Bode Pepper, Bolivian Rainbow Pepper, Bulgarian Carrot Pepper, Byadgi Chili, Cajun Belle Pepper, Calico Pepper, California Wonder Pepper, Caribbean Red Habanero, Carmen Pepper, Carolina Reaper, Cascabel Pepper, Cayenne Pepper, Charleston Hot Pepper, Cheiro Roxa, Cherry Bomb Pepper, Chilaca Pepper, Chile De Arbol, Chilly Chili, Chiltepin Pepper, Chimayo Pepper, Chipotle Pepper, Chocolate Habanero, Count Dracula Pepper, Cowhorn Pepper, Cubanelle Pepper, Datil Pepper, Devils Tongue Pepper, Dorset Naga, Dragons Breath Pepper, Dundicut Pepper, Espelette Pepper, Explosive Ember Pepper, Fatalii Pepper, Filius Blue Pepper, Fish Pepper, Fresno Pepper, Ghost Pepper, Goat Pepper, Guajillo Pepper, Guindilla Pepper, Gypsy Pepper, Habanero Pepper, Hatch Pepper, Hinkelhatz Pepper, Holy Mole Pepper, Hot Paper Lantern, Hungarian Wax Pepper, Inca Red Drop Pepper, Infinity Pepper, Italian Long Hot Pepper, Jalafuego Pepper, Jalapeño Pepper, Japones Pepper, Jwala Pepper, Kashmiri Chili, Komodo Dragon Pepper, Lemon Drop Pepper, Little Elf Pepper, Madame Jeanette Pepper, Malagueta Pepper, Manzano Pepper, Mariachi Pepper, Medusa Pepper, Melrose Pepper, Mexibell Pepper, Mulato Pepper, Naga Morich, Naga Viper, NuMex Big Jim, NuMex Centennial, NuMex Twilight, Padron Pepper, Pasilla Pepper, Peperone Di Senise, Peppadew Pepper, Pepper X, Pepperoncini, Pequin Pepper, Peruvian White Habanero, Peter Pepper, Pimento Pepper, Piquillo Pepper, Poblano Pepper, Prairie Fire Pepper, Pretty In Purple Pepper, Purple Beauty Pepper, Purple Jalapeño Pepper, Red Savina Habanero, Roatan Pumpkin Habanero, Rocotillo Pepper, Rocoto Pepper, Rooster Spur Pepper, Royal Black Pepper, Sandia Pepper, Sangria Pepper, Santa Fe Grande Pepper, Satans Kiss Pepper, Scotch Bonnet Pepper, Serrano Pepper, Shishito Pepper, Siling Labuyo, Sport Pepper, Super Chili Pepper, Tabasco Pepper, Tangerine Dream Pepper, Thai Pepper, Tien Tsin Pepper, Trinidad 7 Pot Pepper, Trinidad Moruga Scorpion, Trinidad Perfume, Trinidad Scorpion Butch-T, Trinidad Scorpion Chocolate, Wiri Wiri Pepper.
+
+## Limitations
+
+- Predictions are only reliable for photos showing one of the 142 supported cultivars.
+- Best accuracy comes from a clear, well-lit close-up of the chili pepper pod.

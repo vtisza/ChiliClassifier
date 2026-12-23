@@ -1,6 +1,10 @@
 {
-  "short_name": "Deep Chili Classifier",
+  "id": "/ChiliClassifier/",
+  "short_name": "Chili Classifier",
   "name": "Deep Chili Classifier",
+  "description": "Identify 142 chili pepper varieties privately in your browser using deep learning and ONNX Runtime Web.",
+  "lang": "en",
+  "categories": ["education", "food", "utilities"],
   "icons": [
     {
       "src": "favicon.ico",
@@ -19,7 +23,8 @@
     }
   ],
   "start_url": ".",
+  "scope": "/ChiliClassifier/",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#C62828",
   "background_color": "#ffffff"
 }
