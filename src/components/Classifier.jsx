@@ -20,12 +20,12 @@ import { fetchImage, getBreed, getBreedImg, loadModel, runModel } from './utils'
 import { useI18n } from '../i18n';
 
 const SAMPLE_VARIETIES = [
-    'Carolina_Reaper',
-    'Habanero_Pepper',
-    'Jalapeño_Pepper',
-    'Bell_Pepper',
-    'Cayenne_Pepper',
-    'Scotch_Bonnet_Pepper',
+    { id: 'Carolina_Reaper', rotate: -3 },
+    { id: 'Habanero_Pepper', rotate: 2.2 },
+    { id: 'Jalapeño_Pepper', rotate: -1.6 },
+    { id: 'Bell_Pepper', rotate: 2.8 },
+    { id: 'Cayenne_Pepper', rotate: -2.4 },
+    { id: 'Scotch_Bonnet_Pepper', rotate: 1.8 },
 ];
 
 export default function Classifier({ externalSample, onExternalSampleConsumed }) {
@@ -289,10 +289,13 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                             display: 'flex',
                             justifyContent: 'center',
                             flexWrap: 'wrap',
-                            gap: 1,
+                            gap: { xs: 1, sm: 1.25 },
+                            maxWidth: { xs: 210, sm: 'none' },
+                            mx: 'auto',
+                            pt: 0.5,
                         }}
                     >
-                        {SAMPLE_VARIETIES.map(varietyId => {
+                        {SAMPLE_VARIETIES.map(({ id: varietyId, rotate }) => {
                             const label = getBreed(varietyId);
                             const img = getBreedImg(varietyId);
                             const isActive = file === img;
@@ -304,19 +307,24 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                                         aria-label={t('samples.ariaLabel', { name: label })}
                                         onClick={() => handleSelectSample(varietyId)}
                                         sx={{
-                                            p: 0,
-                                            border: '2px solid',
-                                            borderColor: isActive ? 'primary.main' : 'transparent',
-                                            borderRadius: 2,
-                                            bgcolor: 'transparent',
+                                            p: '3px 3px 8px 3px',
+                                            border: '1.5px solid',
+                                            borderColor: isActive ? 'primary.main' : '#E6D9CD',
+                                            borderRadius: '6px',
+                                            bgcolor: '#FFFFFF',
                                             cursor: 'pointer',
                                             overflow: 'hidden',
                                             lineHeight: 0,
-                                            boxShadow: '0 2px 8px rgba(35, 24, 21, 0.1)',
-                                            transition: 'transform 150ms ease, border-color 150ms ease',
+                                            transform: isActive ? 'rotate(0deg) translateY(-2px)' : `rotate(${rotate}deg)`,
+                                            boxShadow: isActive
+                                                ? '0 6px 14px rgba(198, 40, 40, 0.24)'
+                                                : '0 3px 10px rgba(36, 24, 20, 0.1)',
+                                            transition: 'transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, box-shadow 180ms ease',
                                             '&:hover': {
-                                                transform: 'translateY(-2px)',
-                                                borderColor: 'primary.light',
+                                                transform: 'rotate(0deg) translateY(-4px) scale(1.06)',
+                                                borderColor: isActive ? 'primary.main' : 'primary.light',
+                                                boxShadow: '0 8px 18px rgba(36, 24, 20, 0.16)',
+                                                zIndex: 2,
                                             },
                                         }}
                                     >
@@ -324,7 +332,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                                             variant="square"
                                             src={img}
                                             alt={label}
-                                            sx={{ width: 46, height: 46 }}
+                                            sx={{ width: 42, height: 42, borderRadius: '3px' }}
                                         />
                                     </Box>
                                 </Tooltip>
@@ -418,7 +426,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                         <Typography variant="subtitle1" fontWeight={700} gutterBottom>
                             {t('steps.heading')}
                         </Typography>
-                        <Stack spacing={1.5} sx={{ mt: 1.5 }}>
+                        <Stack spacing={0} sx={{ mt: 2, position: 'relative' }}>
                             {[
                                 {
                                     step: '1',
@@ -438,25 +446,48 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                                     desc: t('steps.3.desc'),
                                     done: !!outputData,
                                 },
-                            ].map(item => (
+                            ].map((item, idx, arr) => (
                                 <Box
                                     key={item.step}
-                                    sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}
+                                    sx={{
+                                        display: 'flex',
+                                        alignItems: 'flex-start',
+                                        gap: 1.75,
+                                        position: 'relative',
+                                        pb: idx < arr.length - 1 ? 2.25 : 0,
+                                    }}
                                 >
+                                    {idx < arr.length - 1 && (
+                                        <Box
+                                            aria-hidden="true"
+                                            sx={{
+                                                position: 'absolute',
+                                                left: 13,
+                                                top: 30,
+                                                bottom: 4,
+                                                borderLeft: '2px dashed',
+                                                borderColor: item.done ? 'rgba(46, 111, 64, 0.35)' : '#E0D2C5',
+                                            }}
+                                        />
+                                    )}
                                     <Box
                                         sx={{
-                                            width: 26,
-                                            height: 26,
+                                            width: 28,
+                                            height: 28,
                                             borderRadius: '50%',
-                                            bgcolor: item.done ? 'secondary.main' : 'rgba(198, 40, 40, 0.1)',
+                                            bgcolor: item.done ? 'secondary.main' : 'rgba(198, 40, 40, 0.09)',
                                             color: item.done ? '#FFFFFF' : 'primary.main',
-                                            fontSize: '0.8rem',
+                                            border: '1.5px solid',
+                                            borderColor: item.done ? 'secondary.main' : 'rgba(198, 40, 40, 0.22)',
+                                            fontSize: '0.82rem',
                                             fontWeight: 700,
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             flexShrink: 0,
-                                            mt: 0.15,
+                                            mt: 0.1,
+                                            transition: 'background-color 220ms ease, color 220ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+                                            transform: item.done ? 'scale(1.06)' : 'scale(1)',
                                         }}
                                     >
                                         {item.done ? '✓' : item.step}
@@ -465,7 +496,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                                         <Typography variant="body2" fontWeight={700}>
                                             {item.title}
                                         </Typography>
-                                        <Typography variant="caption" color="text.secondary">
+                                        <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.5, display: 'block', mt: 0.2 }}>
                                             {item.desc}
                                         </Typography>
                                     </Box>

@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import DropzoneIcon from './DropzoneIcon';
+import { CornerCropMarks } from './ChiliArt';
 import { useDropzone } from 'react-dropzone';
 import Card from '@mui/material/Card';
 import Box from '@mui/material/Box';
@@ -42,38 +43,45 @@ export default function DropImageCard({ setFile, canvasRef, fileLoaded, onError,
                 justifyContent: 'center',
                 overflow: 'hidden',
                 cursor: disabled ? 'default' : 'pointer',
+                borderRadius: 4,
                 bgcolor: isDragActive
                     ? 'rgba(46, 111, 64, 0.08)'
                     : fileLoaded
                         ? '#1B1412'
-                        : '#FFFDFB',
-                border: '2px dashed',
+                        : '#FFFDF8',
+                border: fileLoaded ? '6px solid #FFFFFF' : '2px dashed',
                 borderColor: isDragActive
                     ? 'secondary.main'
                     : fileLoaded
-                        ? 'divider'
+                        ? '#FFFFFF'
                         : 'rgba(198, 40, 40, 0.28)',
                 boxShadow: fileLoaded
-                    ? '0 10px 28px rgba(35, 24, 21, 0.12)'
-                    : '0 4px 16px rgba(35, 24, 21, 0.04)',
-                transition: 'border-color 180ms ease, background-color 180ms ease, transform 180ms ease',
+                    ? '0 0 0 1px #E6D9CD, 0 14px 32px rgba(36, 24, 20, 0.16)'
+                    : 'inset 0 0 0 6px rgba(250, 245, 238, 0.75), 0 8px 24px rgba(36, 24, 20, 0.05)',
+                transform: isDragActive ? 'scale(1.015)' : 'scale(1)',
+                transition: 'border-color 200ms ease, background-color 200ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease',
                 '&:hover': disabled
                     ? {}
                     : {
-                        borderColor: isDragActive ? 'secondary.main' : 'primary.main',
+                        borderColor: isDragActive ? 'secondary.main' : fileLoaded ? '#FFFFFF' : 'primary.main',
+                        transform: fileLoaded ? 'scale(1.008)' : 'translateY(-2px)',
+                        boxShadow: fileLoaded
+                            ? '0 0 0 1px #D8C9BC, 0 18px 36px rgba(36, 24, 20, 0.2)'
+                            : 'inset 0 0 0 6px rgba(250, 245, 238, 0.55), 0 12px 28px rgba(198, 40, 40, 0.09)',
                         bgcolor: isDragActive
                             ? 'rgba(46, 111, 64, 0.08)'
                             : fileLoaded
                                 ? '#1B1412'
-                                : 'rgba(198, 40, 40, 0.03)',
+                                : 'rgba(255, 250, 244, 1)',
                     },
                 '&:focus-visible': {
                     outline: '3px solid',
                     outlineColor: 'primary.light',
-                    outlineOffset: 2,
+                    outlineOffset: 3,
                 },
             }}
         >
+            {!fileLoaded && <CornerCropMarks active={isDragActive} />}
             <canvas
                 ref={canvasRef}
                 width={224}

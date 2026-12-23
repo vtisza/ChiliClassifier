@@ -14,7 +14,7 @@ import ListItemAvatar from '@mui/material/ListItemAvatar';
 import Typography from '@mui/material/Typography';
 import Alert from '@mui/material/Alert';
 import CloseIcon from '@mui/icons-material/Close';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import { ChiliPepperMark } from './ChiliArt';
 import classes from './classes';
 import { useI18n } from '../i18n';
 
@@ -45,7 +45,7 @@ export default function Scorecard({ items }) {
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <AutoAwesomeIcon sx={{ fontSize: 18, color: 'primary.main' }} />
+                        <ChiliPepperMark size={20} color="#C62828" stemColor="#2E6F40" />
                         <Typography variant="subtitle1" fontWeight={700}>
                             {t('results.title')}
                         </Typography>
@@ -83,20 +83,23 @@ export default function Scorecard({ items }) {
                                 sx={{
                                     px: 1.75,
                                     py: isTop ? 1.75 : 1.25,
-                                    borderRadius: 2.5,
+                                    borderRadius: 3,
                                     border: '1px solid',
                                     borderColor: isTop ? 'rgba(198, 40, 40, 0.28)' : 'divider',
                                     bgcolor: isTop ? 'rgba(198, 40, 40, 0.04)' : 'background.paper',
                                     cursor: 'pointer',
-                                    transition: 'border-color 160ms ease, background-color 160ms ease, transform 160ms ease',
+                                    animation: 'cardReveal 320ms cubic-bezier(0.22, 1, 0.36, 1) both',
+                                    animationDelay: `${index * 55}ms`,
+                                    transition: 'border-color 160ms ease, background-color 160ms ease, transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease',
                                     '&:hover': {
                                         borderColor: isTop ? 'primary.main' : 'rgba(198, 40, 40, 0.4)',
-                                        bgcolor: isTop ? 'rgba(198, 40, 40, 0.07)' : 'rgba(250, 246, 241, 0.9)',
-                                        transform: 'translateY(-1px)',
+                                        bgcolor: isTop ? 'rgba(198, 40, 40, 0.07)' : 'rgba(250, 245, 238, 0.9)',
+                                        transform: 'translateY(-2px)',
+                                        boxShadow: '0 6px 16px rgba(36, 24, 20, 0.07)',
                                     },
                                 }}
                             >
-                                <ListItemAvatar sx={{ minWidth: isTop ? 68 : 54 }}>
+                                <ListItemAvatar sx={{ minWidth: isTop ? 70 : 56 }}>
                                     <Avatar
                                         alt={t('results.imageAlt', { name })}
                                         src={avatar}
@@ -104,9 +107,9 @@ export default function Scorecard({ items }) {
                                         sx={{
                                             width: isTop ? 56 : 42,
                                             height: isTop ? 56 : 42,
-                                            borderRadius: 2,
-                                            border: '1px solid',
-                                            borderColor: 'divider',
+                                            borderRadius: '8px',
+                                            border: '2px solid #FFFFFF',
+                                            boxShadow: '0 0 0 1px #E6D9CD, 0 3px 8px rgba(36, 24, 20, 0.1)',
                                         }}
                                     />
                                 </ListItemAvatar>

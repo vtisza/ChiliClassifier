@@ -13,38 +13,138 @@ import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
 import CollectionsOutlinedIcon from '@mui/icons-material/CollectionsOutlined';
 import TranslateIcon from '@mui/icons-material/Translate';
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import breeds from './classes';
-import { getBreed } from './utils';
+import { getBreed, getBreedImg } from './utils';
 import { LANGUAGES, useI18n } from '../i18n';
+import { ChiliPepperMark, BotanicalDivider, HandDrawnAccent } from './ChiliArt';
 
 const headingSx = {
     fontSize: theme => theme.typography.pxToRem(15),
     fontWeight: 600,
 };
 
+const HERO_POLAROIDS = [
+    { id: 'Carolina_Reaper', rotate: -7, top: 8, left: 6, z: 1 },
+    { id: 'Aji_Amarillo', rotate: 5, top: 0, left: 112, z: 2 },
+    { id: 'Jalapeño_Pepper', rotate: -2, top: 52, left: 204, z: 1 },
+];
+
 function ChiliEmblem() {
     return (
         <Box
             sx={{
-                width: 36,
-                height: 36,
-                borderRadius: 2,
+                width: 40,
+                height: 40,
+                borderRadius: '13px',
                 bgcolor: 'primary.main',
-                color: '#FFFFFF',
+                color: '#FFFDF9',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 12px rgba(198, 40, 40, 0.28)',
+                boxShadow: '0 4px 12px rgba(198, 40, 40, 0.28), inset 0 1px 0 rgba(255,255,255,0.22)',
+                flexShrink: 0,
+                transform: 'rotate(-3deg)',
+                transition: 'transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+                '&:hover': {
+                    transform: 'rotate(5deg) scale(1.06)',
+                },
+            }}
+        >
+            <ChiliPepperMark size={25} color="#FFFDF9" stemColor="#B7E4C7" />
+        </Box>
+    );
+}
+
+function HeroPolaroids() {
+    return (
+        <Box
+            aria-hidden="true"
+            sx={{
+                display: { xs: 'none', md: 'block' },
+                position: 'relative',
+                width: 312,
+                height: 152,
                 flexShrink: 0,
             }}
         >
-            <LocalFireDepartmentIcon sx={{ fontSize: 22 }} />
+            {HERO_POLAROIDS.map(({ id, rotate, top, left, z }) => {
+                const label = getBreed(id).replace(' Pepper', '');
+                return (
+                    <Box
+                        key={id}
+                        sx={{
+                            position: 'absolute',
+                            top,
+                            left,
+                            zIndex: z,
+                            width: 96,
+                            p: '6px 6px 18px 6px',
+                            bgcolor: '#FFFFFF',
+                            borderRadius: '4px',
+                            border: '1px solid #E6D9CD',
+                            boxShadow: '0 6px 18px rgba(36, 24, 20, 0.12)',
+                            transform: `rotate(${rotate}deg)`,
+                            transition: 'transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 240ms ease, z-index 0s',
+                            '&:hover': {
+                                transform: 'rotate(0deg) translateY(-6px) scale(1.06)',
+                                boxShadow: '0 14px 28px rgba(36, 24, 20, 0.18)',
+                                zIndex: 5,
+                            },
+                            // Small translucent masking-tape strip at top
+                            '&::before': {
+                                content: '""',
+                                position: 'absolute',
+                                top: -6,
+                                left: '50%',
+                                transform: 'translateX(-50%) rotate(-2deg)',
+                                width: 32,
+                                height: 11,
+                                bgcolor: 'rgba(235, 219, 192, 0.72)',
+                                borderRadius: '2px',
+                                boxShadow: '0 1px 2px rgba(36, 24, 20, 0.08)',
+                            },
+                        }}
+                    >
+                        <Box
+                            component="img"
+                            src={getBreedImg(id)}
+                            alt=""
+                            sx={{
+                                width: '100%',
+                                aspectRatio: '1 / 1',
+                                objectFit: 'cover',
+                                display: 'block',
+                                borderRadius: '2px',
+                            }}
+                        />
+                        <Typography
+                            variant="caption"
+                            sx={{
+                                position: 'absolute',
+                                bottom: 2,
+                                left: 4,
+                                right: 4,
+                                fontSize: '0.62rem',
+                                fontFamily: '"Fraunces", Georgia, serif',
+                                fontStyle: 'italic',
+                                color: 'text.secondary',
+                                textAlign: 'center',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                lineHeight: 1.2,
+                            }}
+                        >
+                            {label}
+                        </Typography>
+                    </Box>
+                );
+            })}
         </Box>
     );
 }
@@ -60,7 +160,7 @@ function App() {
                 position="sticky"
                 elevation={0}
                 sx={{
-                    bgcolor: 'rgba(250, 246, 241, 0.88)',
+                    bgcolor: 'rgba(250, 245, 238, 0.9)',
                     backdropFilter: 'blur(12px)',
                     color: 'text.primary',
                     borderBottom: '1px solid',
@@ -144,22 +244,34 @@ function App() {
             </AppBar>
 
             <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, flexGrow: 1 }}>
-                <Box sx={{ mb: { xs: 3, md: 4 }, maxWidth: 680 }}>
-                    <Typography
-                        variant="h1"
-                        sx={{
-                            fontSize: { xs: '1.85rem', sm: '2.35rem' },
-                            lineHeight: 1.15,
-                            mb: 1.25,
-                        }}
-                    >
-                        {t('hero.title')}
-                    </Typography>
-                    <Typography variant="body1" color="text.secondary">
-                        {t('hero.bodyBefore')}
-                        <strong>{t('hero.bodyStrong', { count: breeds.length })}</strong>
-                        {t('hero.bodyAfter')}
-                    </Typography>
+                <Box
+                    sx={{
+                        mb: { xs: 3, md: 4.5 },
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 4,
+                    }}
+                >
+                    <Box sx={{ maxWidth: 660 }}>
+                        <Typography
+                            variant="h1"
+                            sx={{
+                                fontSize: { xs: '1.9rem', sm: '2.5rem' },
+                                lineHeight: 1.12,
+                                mb: 1,
+                            }}
+                        >
+                            {t('hero.title')}
+                        </Typography>
+                        <HandDrawnAccent sx={{ mb: 1.5 }} />
+                        <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                            {t('hero.bodyBefore')}
+                            <strong>{t('hero.bodyStrong', { count: breeds.length })}</strong>
+                            {t('hero.bodyAfter')}
+                        </Typography>
+                    </Box>
+                    <HeroPolaroids />
                 </Box>
 
                 <Classifier
@@ -188,8 +300,10 @@ function App() {
                     </Accordion>
                 </Box>
 
+                <BotanicalDivider sx={{ mt: { xs: 4, md: 5 }, mb: { xs: 3, md: 3.5 } }} />
+
                 {/* FAQ section */}
-                <Box sx={{ mt: { xs: 4, md: 5 } }}>
+                <Box>
                     <Typography
                         variant="h6"
                         sx={{ mb: 1.75, px: 0.5 }}
@@ -293,13 +407,25 @@ function App() {
                 }}
             >
                 <Container maxWidth="lg">
-                    <Typography variant="caption" color="text.secondary">
-                        {t('footer.text')}
-                        {' · '}
-                        <Link href="https://tisza.dev" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
-                            tisza.dev
-                        </Link>
-                    </Typography>
+                    <Box
+                        sx={{
+                            display: 'inline-flex',
+                            flexDirection: { xs: 'column', sm: 'row' },
+                            alignItems: 'center',
+                            gap: { xs: 0.5, sm: 1 },
+                            flexWrap: 'wrap',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <ChiliPepperMark size={18} color="#C62828" stemColor="#2E6F40" />
+                        <Typography variant="caption" color="text.secondary">
+                            {t('footer.text')}
+                            {' · '}
+                            <Link href="https://tisza.dev" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
+                                tisza.dev
+                            </Link>
+                        </Typography>
+                    </Box>
                 </Container>
             </Box>
         </Box>

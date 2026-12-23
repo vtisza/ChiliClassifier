@@ -103,10 +103,11 @@ export default function VarietyExplorer({ onSelectSample }) {
                         gap: 1.5,
                         maxHeight: 420,
                         overflowY: 'auto',
-                        pr: 0.5,
+                        px: 0.75,
+                        py: 0.5,
                     }}
                 >
-                    {filtered.map(variety => (
+                    {filtered.map((variety, index) => (
                         <Card
                             key={variety.id}
                             elevation={0}
@@ -115,15 +116,17 @@ export default function VarietyExplorer({ onSelectSample }) {
                                 overflow: 'hidden',
                                 border: '1px solid',
                                 borderColor: 'divider',
-                                boxShadow: 'none',
-                                transition: 'border-color 150ms ease, transform 150ms ease',
+                                bgcolor: '#FFFFFF',
+                                boxShadow: '0 2px 8px rgba(36, 24, 20, 0.04)',
+                                transition: 'border-color 160ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease',
                                 '&:hover': {
                                     borderColor: 'primary.main',
-                                    transform: 'translateY(-1px)',
+                                    transform: `translateY(-3px) rotate(${index % 2 === 0 ? -1.2 : 1.2}deg)`,
+                                    boxShadow: '0 8px 18px rgba(36, 24, 20, 0.1)',
                                 },
                             }}
                         >
-                            <CardActionArea onClick={() => setPreviewVariety(variety)}>
+                            <CardActionArea onClick={() => setPreviewVariety(variety)} sx={{ p: '6px 6px 0 6px' }}>
                                 <Box
                                     component="img"
                                     src={variety.image}
@@ -134,6 +137,7 @@ export default function VarietyExplorer({ onSelectSample }) {
                                         aspectRatio: '1 / 1',
                                         objectFit: 'cover',
                                         display: 'block',
+                                        borderRadius: '6px',
                                     }}
                                 />
                                 <Typography
@@ -141,9 +145,10 @@ export default function VarietyExplorer({ onSelectSample }) {
                                     fontWeight={600}
                                     sx={{
                                         display: 'block',
-                                        px: 1,
-                                        py: 0.75,
+                                        px: 0.75,
+                                        py: 0.9,
                                         textAlign: 'center',
+                                        fontFamily: '"Fraunces", Georgia, serif',
                                         whiteSpace: 'nowrap',
                                         overflow: 'hidden',
                                         textOverflow: 'ellipsis',
