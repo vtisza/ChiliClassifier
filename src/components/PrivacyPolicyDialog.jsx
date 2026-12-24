@@ -11,7 +11,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import { useI18n } from '../i18n';
-import { GA_MEASUREMENT_ID } from '../analytics';
 
 export default function PrivacyPolicyDialog({ open, onClose }) {
     const { t } = useI18n();
@@ -23,7 +22,7 @@ export default function PrivacyPolicyDialog({ open, onClose }) {
         },
         {
             heading: t('privacy.analyticsHeading'),
-            body: t('privacy.analyticsBody', { id: GA_MEASUREMENT_ID }),
+            body: t('privacy.analyticsBody'),
         },
         {
             heading: t('privacy.storageHeading'),

@@ -42,16 +42,16 @@ describe('CookieBanner', () => {
 });
 
 describe('PrivacyPolicyDialog', () => {
-    it('renders measurement ID and calls onClose', () => {
+    it('renders without exposing the measurement ID and calls onClose', () => {
         const onClose = vi.fn();
-        const { getByRole, getByText, getAllByRole } = render(
+        const { getByRole, queryByText, getAllByRole } = render(
             <I18nProvider>
                 <PrivacyPolicyDialog open onClose={onClose} />
             </I18nProvider>
         );
 
         expect(getByRole('dialog', { name: 'Privacy Policy' })).toBeTruthy();
-        expect(getByText(/G-P97GPP197G/)).toBeTruthy();
+        expect(queryByText(/G-P97GPP197G/)).toBeNull();
 
         fireEvent.click(getAllByRole('button', { name: 'Close' })[0]);
         expect(onClose).toHaveBeenCalledTimes(1);
