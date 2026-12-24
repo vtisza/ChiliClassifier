@@ -17,6 +17,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import { ChiliPepperMark } from './ChiliArt';
 import classes from './classes';
 import { useI18n } from '../i18n';
+import { trackEvent } from '../analytics';
 
 export default function Scorecard({ items }) {
     const { t } = useI18n();
@@ -79,7 +80,14 @@ export default function Scorecard({ items }) {
                         return (
                             <ListItem
                                 key={id}
-                                onClick={() => setSelectedItem({ avatar, name, percentage })}
+                                onClick={() => {
+                                    setSelectedItem({ avatar, name, percentage });
+                                    trackEvent('prediction_preview_open', {
+                                        variety: name,
+                                        rank: index + 1,
+                                        confidence: value,
+                                    });
+                                }}
                                 sx={{
                                     px: 1.75,
                                     py: isTop ? 1.75 : 1.25,

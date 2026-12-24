@@ -17,7 +17,9 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import { InfoSnackbar, LoadingSnackbar, ErrorSnackbar, SuccessSnackbar } from './Snackbars';
 import DropImageCard from './DropImageCard';
 import { fetchImage, getBreed, getBreedImg, loadModel, runModel } from './utils';
+import classes from './classes';
 import { useI18n } from '../i18n';
+import { trackEvent } from '../analytics';
 
 const SAMPLE_VARIETIES = [
     { id: 'Carolina_Reaper', rotate: -3 },
@@ -50,33 +52,49 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
         }
         setIsLoading(true);
         setModelError(null);
+        const startTime = performance.now();
+        trackEvent('model_load_start');
         try {
             sessionRef.current = await loadModel();
             setLoaded(true);
+            trackEvent('model_load_complete', {
+                duration_ms: Math.round(performance.now() - startTime),
+            });
         } catch (err) {
             console.error('Failed to load model:', err);
             setModelError('error.modelLoad');
+            trackEvent('model_load_error', {
+                error_message: err?.message || 'unknown',
+            });
         } finally {
             setIsLoading(false);
         }
     }, [isLoading, loaded]);
 
-    const handleSelectFile = useCallback(nextFile => {
+    const handleSelectFile = useCallback((nextFile, source = 'dropzone') => {
         setImageError(null);
         setInferenceError(null);
         setData(null);
         setOutputMap(null);
         setFile(nextFile);
+        trackEvent('image_selected', { source });
     }, []);
 
-    const handleSelectSample = useCallback(varietyId => {
+    const handleImageError = useCallback(errorKey => {
+        setImageError(errorKey);
+        if (errorKey) {
+            trackEvent('image_error', { error_type: errorKey });
+        }
+    }, []);
+
+    const handleSelectSample = useCallback((varietyId, source = 'sample') => {
         const imgUrl = getBreedImg(varietyId);
-        handleSelectFile(imgUrl);
+        handleSelectFile(imgUrl, source);
     }, [handleSelectFile]);
 
     useEffect(() => {
         if (externalSample) {
-            handleSelectSample(externalSample);
+            handleSelectSample(externalSample, 'explorer');
             onExternalSampleConsumed?.();
         }
     }, [externalSample, handleSelectSample, onExternalSampleConsumed]);
@@ -87,6 +105,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
         setOutputMap(null);
         setImageError(null);
         setInferenceError(null);
+        trackEvent('image_cleared');
         if (canvas.current) {
             const ctx = canvas.current.getContext('2d');
             if (ctx) {
@@ -104,7 +123,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                 if (item.type.startsWith('image/')) {
                     const blob = item.getAsFile();
                     if (blob) {
-                        handleSelectFile(blob);
+                        handleSelectFile(blob, 'paste');
                         break;
                     }
                 }
@@ -129,6 +148,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                 console.error('Failed to load image:', err);
                 setImageError('error.imageLoad');
                 setFile(null);
+                trackEvent('image_error', { error_type: 'error.imageLoad' });
             }
         });
 
@@ -142,17 +162,42 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
         if (!loaded || !data || !sessionRef.current) return;
         let cancelled = false;
         setInferenceError(null);
+        const startTime = performance.now();
 
         try {
             runModel(sessionRef.current, data, result => {
                 if (!cancelled) {
                     setOutputMap(result);
+                    const outputName = sessionRef.current?.outputNames?.[0];
+                    const logits = outputName ? result?.[outputName]?.data : null;
+                    if (logits && logits.length > 0) {
+                        const values = Array.from(logits);
+                        const maxAct = Math.max(...values);
+                        const exps = values.map(y => Math.exp(y - maxAct));
+                        const denom = exps.reduce((a, b) => a + b, 0);
+                        let topIdx = 0;
+                        for (let i = 1; i < values.length; i += 1) {
+                            if (values[i] > values[topIdx]) topIdx = i;
+                        }
+                        const topConfidence = denom > 0
+                            ? Number(((exps[topIdx] / denom) * 100).toFixed(2))
+                            : 0;
+                        trackEvent('classification_complete', {
+                            top_variety: getBreed(classes[topIdx]),
+                            top_confidence: topConfidence,
+                            is_low_confidence: topConfidence < 35,
+                            duration_ms: Math.round(performance.now() - startTime),
+                        });
+                    }
                 }
             });
         } catch (err) {
             if (!cancelled) {
                 console.error('Inference failed:', err);
                 setInferenceError('error.inference');
+                trackEvent('classification_error', {
+                    error_message: err?.message || 'unknown',
+                });
             }
         }
 
@@ -228,7 +273,7 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                     setFile={handleSelectFile}
                     canvasRef={canvas}
                     fileLoaded={!!file}
-                    onError={setImageError}
+                    onError={handleImageError}
                 />
 
                 <input
@@ -240,9 +285,9 @@ export default function Classifier({ externalSample, onExternalSampleConsumed })
                         const selected = e.target.files?.[0];
                         if (selected) {
                             if (!selected.type.startsWith('image/')) {
-                                setImageError('drop.errorInvalid');
+                                handleImageError('drop.errorInvalid');
                             } else {
-                                handleSelectFile(selected);
+                                handleSelectFile(selected, 'file_picker');
                             }
                         }
                         e.target.value = '';

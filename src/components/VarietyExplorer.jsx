@@ -16,6 +16,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import classes from './classes';
 import { getBreed, getBreedImg } from './utils';
 import { useI18n } from '../i18n';
+import { trackEvent } from '../analytics';
 
 export default function VarietyExplorer({ onSelectSample }) {
     const { t } = useI18n();
@@ -126,7 +127,13 @@ export default function VarietyExplorer({ onSelectSample }) {
                                 },
                             }}
                         >
-                            <CardActionArea onClick={() => setPreviewVariety(variety)} sx={{ p: '6px 6px 0 6px' }}>
+                            <CardActionArea
+                                onClick={() => {
+                                    setPreviewVariety(variety);
+                                    trackEvent('variety_preview_open', { variety: variety.name });
+                                }}
+                                sx={{ p: '6px 6px 0 6px' }}
+                            >
                                 <Box
                                     component="img"
                                     src={variety.image}
@@ -207,6 +214,7 @@ export default function VarietyExplorer({ onSelectSample }) {
                                     variant="contained"
                                     fullWidth
                                     onClick={() => {
+                                        trackEvent('variety_try_sample', { variety: previewVariety.name });
                                         onSelectSample(previewVariety.id);
                                         setPreviewVariety(null);
                                         window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -22,6 +22,9 @@ import breeds from './classes';
 import { getBreed, getBreedImg } from './utils';
 import { LANGUAGES, useI18n } from '../i18n';
 import { ChiliPepperMark, BotanicalDivider, HandDrawnAccent } from './ChiliArt';
+import CookieBanner from './CookieBanner';
+import PrivacyPolicyDialog from './PrivacyPolicyDialog';
+import { getStoredConsent, updateConsent, trackEvent } from '../analytics';
 
 const headingSx = {
     fontSize: theme => theme.typography.pxToRem(15),
@@ -152,7 +155,30 @@ function HeroPolaroids() {
 function App() {
     const { language, setLanguage, t } = useI18n();
     const [externalSample, setExternalSample] = useState(null);
+    const [cookieBannerOpen, setCookieBannerOpen] = useState(() => getStoredConsent() === null);
+    const [privacyOpen, setPrivacyOpen] = useState(false);
     const consumeExternalSample = useCallback(() => setExternalSample(null), []);
+
+    const handleAcceptCookies = useCallback(() => {
+        updateConsent('granted');
+        setCookieBannerOpen(false);
+    }, []);
+
+    const handleDeclineCookies = useCallback(() => {
+        updateConsent('denied');
+        setCookieBannerOpen(false);
+    }, []);
+
+    const handleLanguageChange = useCallback(nextLang => {
+        setLanguage(nextLang);
+        trackEvent('language_change', { language: nextLang });
+    }, [setLanguage]);
+
+    const handleFaqToggle = useCallback(questionId => (_event, expanded) => {
+        if (expanded) {
+            trackEvent('faq_expand', { question_id: questionId });
+        }
+    }, []);
 
     return (
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
@@ -193,7 +219,7 @@ function App() {
                         <FormControl size="small" sx={{ flexShrink: 0 }}>
                             <Select
                                 value={language}
-                                onChange={e => setLanguage(e.target.value)}
+                                onChange={e => handleLanguageChange(e.target.value)}
                                 inputProps={{ 'aria-label': t('app.languageLabel') }}
                                 startAdornment={
                                     <TranslateIcon
@@ -281,7 +307,9 @@ function App() {
 
                 {/* Searchable variety browser */}
                 <Box sx={{ mt: { xs: 4, md: 6 } }}>
-                    <Accordion>
+                    <Accordion onChange={(_event, expanded) => {
+                        if (expanded) trackEvent('variety_explorer_open');
+                    }}>
                         <AccordionSummary
                             expandIcon={<ExpandMoreIcon />}
                             aria-controls="varieties-content"
@@ -311,7 +339,7 @@ function App() {
                         {t('faq.heading')}
                     </Typography>
                     <Box>
-                        <Accordion>
+                        <Accordion onChange={handleFaqToggle('how_to_use')}>
                             <AccordionSummary
                                 expandIcon={<ExpandMoreIcon />}
                                 aria-controls="panel1a-content"
@@ -325,7 +353,7 @@ function App() {
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
-                        <Accordion>
+                        <Accordion onChange={handleFaqToggle('chili_types')}>
                             <AccordionSummary
                                 expandIcon={<ExpandMoreIcon />}
                                 aria-controls="panel2a-content"
@@ -342,7 +370,7 @@ function App() {
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
-                        <Accordion>
+                        <Accordion onChange={handleFaqToggle('purpose')}>
                             <AccordionSummary
                                 expandIcon={<ExpandMoreIcon />}
                                 aria-controls="panel3a-content"
@@ -356,7 +384,7 @@ function App() {
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
-                        <Accordion>
+                        <Accordion onChange={handleFaqToggle('privacy')}>
                             <AccordionSummary
                                 expandIcon={<ExpandMoreIcon />}
                                 aria-controls="panel4a-content"
@@ -370,7 +398,7 @@ function App() {
                                 </Typography>
                             </AccordionDetails>
                         </Accordion>
-                        <Accordion>
+                        <Accordion onChange={handleFaqToggle('credits')}>
                             <AccordionSummary
                                 expandIcon={<ExpandMoreIcon />}
                                 aria-controls="panel5a-content"
@@ -424,10 +452,43 @@ function App() {
                             <Link href="https://tisza.dev" target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">
                                 tisza.dev
                             </Link>
+                            {' · '}
+                            <Link
+                                component="button"
+                                type="button"
+                                color="inherit"
+                                underline="hover"
+                                onClick={() => setCookieBannerOpen(true)}
+                                sx={{ fontSize: 'inherit', fontFamily: 'inherit', verticalAlign: 'baseline' }}
+                            >
+                                {t('cookie.manage')}
+                            </Link>
+                            {' · '}
+                            <Link
+                                component="button"
+                                type="button"
+                                color="inherit"
+                                underline="hover"
+                                onClick={() => setPrivacyOpen(true)}
+                                sx={{ fontSize: 'inherit', fontFamily: 'inherit', verticalAlign: 'baseline' }}
+                            >
+                                {t('privacy.link')}
+                            </Link>
                         </Typography>
                     </Box>
                 </Container>
             </Box>
+
+            <CookieBanner
+                open={cookieBannerOpen}
+                onAccept={handleAcceptCookies}
+                onDecline={handleDeclineCookies}
+                onOpenPrivacy={() => setPrivacyOpen(true)}
+            />
+            <PrivacyPolicyDialog
+                open={privacyOpen}
+                onClose={() => setPrivacyOpen(false)}
+            />
         </Box>
     );
 }
